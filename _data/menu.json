@@ -1,0 +1,9 @@
+{
+  "items": [
+    { "label": "Home",        "url": "/",                   "new_tab": false, "children": [] },
+    { "label": "Tecnologia",  "url": "#/categoria/Tecnologia", "new_tab": false, "children": [] },
+    { "label": "Política",    "url": "#/categoria/Política",   "new_tab": false, "children": [] },
+    { "label": "Economia",    "url": "#/categoria/Economia",   "new_tab": false, "children": [] },
+    { "label": "Esportes",    "url": "#/categoria/Esportes",   "new_tab": false, "children": [] }
+  ]
+}

@@ -1,0 +1,114 @@
+backend:
+  name: github
+  repo: MarcosDias/meu-blog          # ⚠️ Troque pelo seu: usuario/repositorio
+  branch: main
+  base_url: https://decap-oauth.SEU-WORKER.workers.dev  # ⚠️ URL do seu Cloudflare Worker OAuth
+
+# Restrição de acesso: somente o usuário MarcosDias (via GitHub)
+# O controle é feito no OAuth App + escopo do repositório.
+# Para reforço extra, habilite "editorial_workflow" abaixo.
+
+media_folder: "assets/img/uploads"
+public_folder: "/assets/img/uploads"
+
+# Fluxo editorial (posts ficam em "rascunho" até publicação manual)
+publish_mode: editorial_workflow
+
+locale: pt
+
+collections:
+
+  # ─────────────────────────────────────────────
+  # 1. POSTS / NOTÍCIAS
+  # ─────────────────────────────────────────────
+  - name: "posts"
+    label: "📰 Posts / Notícias"
+    folder: "_posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: "post/{{slug}}"
+    fields:
+      - { label: "Título",           name: "title",       widget: "string",   required: true }
+      - { label: "Resumo / Subtítulo", name: "excerpt",   widget: "text",     required: false }
+      - label: "Imagem de Capa"
+        name: "cover_image"
+        widget: "image"
+        required: false
+        media_library:
+          config:
+            multiple: false
+      - { label: "Alt da Imagem",    name: "cover_alt",   widget: "string",   required: false, hint: "Descrição da imagem para acessibilidade" }
+      - label: "Categoria"
+        name: "category"
+        widget: "select"
+        options: ["Geral", "Tecnologia", "Política", "Economia", "Esportes", "Entretenimento", "Saúde"]
+        default: "Geral"
+      - label: "Tags"
+        name: "tags"
+        widget: "list"
+        required: false
+        hint: "Separe as tags com Enter"
+      - { label: "Autor",            name: "author",      widget: "string",   default: "MarcosDias" }
+      - { label: "Data de Publicação", name: "date",      widget: "datetime", format: "YYYY-MM-DD HH:mm:ss", date_format: "DD/MM/YYYY", time_format: "HH:mm" }
+      - label: "Destaque na Home?"
+        name: "featured"
+        widget: "boolean"
+        default: false
+      - { label: "Conteúdo",         name: "body",        widget: "markdown" }
+
+  # ─────────────────────────────────────────────
+  # 2. CONFIGURAÇÕES DO SITE (Logo, SEO, Redes)
+  # ─────────────────────────────────────────────
+  - name: "settings"
+    label: "⚙️ Configurações do Site"
+    files:
+
+      - name: "general"
+        label: "Geral (Logo, SEO)"
+        file: "_data/settings.json"
+        fields:
+          - { label: "Nome do Site",        name: "site_name",    widget: "string" }
+          - { label: "Slogan / Descrição",  name: "site_desc",    widget: "text" }
+          - label: "Logo"
+            name: "logo"
+            widget: "image"
+            required: false
+          - label: "Favicon"
+            name: "favicon"
+            widget: "image"
+            required: false
+          - { label: "Cor Principal (hex)", name: "primary_color", widget: "color", default: "#e63946" }
+          - { label: "E-mail de Contato",   name: "contact_email", widget: "string", required: false }
+          - label: "Redes Sociais"
+            name: "social"
+            widget: "object"
+            fields:
+              - { label: "Twitter / X",  name: "twitter",   widget: "string", required: false }
+              - { label: "Instagram",    name: "instagram", widget: "string", required: false }
+              - { label: "Facebook",     name: "facebook",  widget: "string", required: false }
+              - { label: "YouTube",      name: "youtube",   widget: "string", required: false }
+
+      # ─────────────────────────────────────────
+      # 3. MENU DE NAVEGAÇÃO
+      # ─────────────────────────────────────────
+      - name: "menu"
+        label: "🗂️ Menu de Navegação"
+        file: "_data/menu.json"
+        fields:
+          - label: "Itens do Menu"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Texto do Link", name: "label",  widget: "string" }
+              - { label: "URL / Caminho", name: "url",    widget: "string", hint: "Ex: /categoria/tecnologia" }
+              - label: "Abrir em nova aba?"
+                name: "new_tab"
+                widget: "boolean"
+                default: false
+              - label: "Sub-itens (dropdown)"
+                name: "children"
+                widget: "list"
+                required: false
+                fields:
+                  - { label: "Texto",  name: "label", widget: "string" }
+                  - { label: "URL",    name: "url",   widget: "string" }
